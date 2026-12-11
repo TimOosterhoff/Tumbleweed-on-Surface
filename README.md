@@ -1,3 +1,7 @@
+Version 2.1.0 released
+I am amazed at how beautiful it can be. A combination of 'as simple as possible' and knowledge.
+
+
 **This bash script installs a Surface kernel on top of a fresh openSUSE Tumbleweed installation on a Surface laptop.**
 
 - For the Surface kernel, until autumn 2026, all credits to https://download.opensuse.org/download/repositories/home:/MadZero:
