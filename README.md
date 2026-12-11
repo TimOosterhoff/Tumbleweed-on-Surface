@@ -11,7 +11,7 @@
 ***All needed requirements, actions, cleanups and settings are included:***
 
 - Adding Surface kernel repo
-- ~~Setting lock on future install/upgrade of~~ *Deleting* the default openSUSE kernel (v2.1.0)
+- **v2.1.0** ~~Setting lock on future install/upgrade of~~ *Deleting* the default openSUSE kernel
 - Install Surface kernel ... ofcourse
 - Install Intel Precise Touch & Stylus daemon
 - Handles all the bootmenu stuff
