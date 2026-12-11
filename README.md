@@ -1,5 +1,6 @@
-Version 2.1.0 released.
-I am amazed at how beautiful it can be. A combination of 'as simple as possible' and better knowledge.
+**2026-dec: version 2.1.0 released**
+- I am amazed at how beautiful it can be. A combination of 'as simple as possible' and better knowledge.
+- Main goal: zypper dup is no longer a problem
 
 
 **This bash script installs a Surface kernel on top of a fresh openSUSE Tumbleweed installation on a Surface laptop.**
