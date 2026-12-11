@@ -1,4 +1,4 @@
-Version 2.1.0 released
+Version 2.1.0 released.
 I am amazed at how beautiful it can be. A combination of 'as simple as possible' and knowledge.
 
 
