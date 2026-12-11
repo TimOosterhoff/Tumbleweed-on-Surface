@@ -1,40 +1,24 @@
-# Install the surface kernel on top of a CLEAN install of Tumbleweed 
+# Install the surface kernel on top of a CLEAN install of Tumbleweed
+# v2.0.1 redesigned, greatly improved, compare to the main version. Fully tested. 
 
 if [ $(dmidecode -s system-family) == "Surface" ]; then
 
-	# Install Surface kernel
+	# Install Surface kernel, including iptsd
 	
-	# Set lock on the standard kernel
-	echo "Surface detected, setting lock on the standard kernel-default*"
-	zypper al --type package --repo download.opensuse.org-oss --comment "Microsoft Surface laptop" kernel-default*
-
-	# add Repo twaggs
-	zypper --non-interactive --gpg-auto-import-keys addrepo --no-gpgcheck  --refresh -r https://download.opensuse.org/repositories/home:/twaggs:/linux-surface/openSUSE_Tumbleweed/home:twaggs:linux-surface.repo --priority 60
-	zypper refresh
+	REPO_URL="https://download.opensuse.org/repositories/home:/twaggs:/linux-surface/openSUSE_Tumbleweed/"
+	REPO_ALIAS="linux-surface"
 	
-	kerneltwaggs=$(zypper lr | grep twaggs | cut -d'|' -f1 | xargs)
+	zypper --non-interactive --gpg-auto-import-keys addrepo --gpgcheck --refresh --priority 60 "$REPO_URL" "$REPO_ALIAS"
+	zypper --non-interactive --gpg-auto-import-keys refresh "$REPO_ALIAS"
 
-	# Install Surface kernel
-	echo "Install Surface kernel ..."
-	zypper install --repo $kerneltwaggs --force --no-confirm kernel-default
-	echo "Surface kernel installed"
-	echo
+	OLD_KERNEL=$(rpm -q kernel-default)
+	echo "==> Swapping $OLD_KERNEL for Surface kernel (+ iptsd)..."
 
-	# Install Intel Precise Touch & Stylus daemon
-	echo "Install Intel Precise Touch & Stylus daemon ..."
-	zypper --quiet --non-interactive --no-gpg-checks install iptsd
-	echo "Intel Precise Touch & Stylus daemon installed"
-	echo
+	zypper --non-interactive install --from "$REPO_ALIAS" --oldpackage --allow-vendor-change -- kernel-default iptsd "-$OLD_KERNEL"
 
-	# Set default boot entry
-	
-	# Isolate the Git-hash (for instance 'g7e74cac')
-	Git_Hash=$(rpm -q --qf "%{RELEASE}\n" kernel-default | grep -oE 'g[0-9a-f]+')
-	
-	# Search in bootctl list for the ID which contains these hash ánd '-1.conf'
-	Conf_File=$(bootctl --no-pager list | awk -v h="$Git_Hash" '/id:/ && $0 ~ h && /-1.conf/ {print $2; exit}')
-
-	sdbootutil set-default "$Conf_File"
+	echo "==> Updating systemd-boot entry title..."
+	KVER=$(ls /lib/modules)
+	sed -i "/^title / { /Snapper:/! { /(Surface/! s/$/ (Surface ${KVER%-default})/ } }" /boot/efi/loader/entries/*"$KVER"*.conf
 
 	# Certificate Surface kernel has to be installed
 
