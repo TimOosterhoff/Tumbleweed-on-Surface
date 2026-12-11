@@ -1,5 +1,5 @@
 **2026-dec: version 2.1.0 released**
-- I am amazed at how beautiful it can be. A combination of 'as simple as possible' and better knowledge of zypper command.
+- I am amazed at how beautiful it can be. A combination of 'as simple as possible' and better knowledge of the ```zypper``` command.
 - Main goal: ```zypper dup``` is no longer a problem
 
 
