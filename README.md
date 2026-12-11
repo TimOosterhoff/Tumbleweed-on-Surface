@@ -25,9 +25,9 @@
 ***Installation and execution***
 - Download the file **InstallSurfaceKernel.sh**
 - Open a Terminal
-- Go to the download folder: **cd** *< path download folder >*
-- Make file executable: **chmod a+x InstallSurfaceKernel.sh**
-- Execute file with root permission: **./InstallSurfaceKernel.sh**
+- Go to the download folder: ```cd < path download folder >```
+- Make file executable: ```chmod a+x InstallSurfaceKernel.sh```
+- Execute file with root permission: ```./InstallSurfaceKernel.sh```
 
 ***Nice to haves***
 - ... *(let me know)* ...
