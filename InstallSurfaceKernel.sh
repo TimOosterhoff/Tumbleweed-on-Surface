@@ -1,7 +1,7 @@
 # Install the surface kernel on top of a CLEAN install of Tumbleweed
 # v2.0.1 redesigned, greatly improved, compare to the main version. Fully tested. 
 
-if [ $(dmidecode -s system-family) == "Surface" ]; then
+if [[ "$(dmidecode -s system-family)" == *"Surface"* ]]; then
 
 	# Install Surface kernel, including iptsd
 	
