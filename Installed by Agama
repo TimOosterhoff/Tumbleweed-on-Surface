@@ -1,0 +1,8 @@
+A next chapter
+
+By now I have Tumbleweed installed on a Surface by Agama. With help from AI.
+It works! Total unattended!
+Well, still some documentation need to be done.
+
+The main trick: first install the native openSUSE kernel. After then, be creative, install the Surface kernel.
+And then, after a second reboot, there he is: a running surface kernel.
